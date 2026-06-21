@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Student Registration Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    padding:30px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(255,255,255,.96);
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+
+/* Header */
+
+.hero{
+    background:linear-gradient(135deg,#0f172a,#2563eb);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.logo{
+    width:120px;
+    height:120px;
+    margin:auto;
+    border-radius:50%;
+    background:white;
+    padding:15px;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.hero h1{
+    margin-top:15px;
+}
+
+.hero p{
+    margin-top:10px;
+}
+
+.badges{
+    margin-top:15px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.badges span{
+    background:white;
+    color:#2563eb;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* Form */
+
+.form-section{
+    padding:35px;
+}
+
+.form-title{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.full{
+    grid-column:1/3;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+input,
+select,
+textarea{
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#2563eb;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+.gender{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.preview{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #2563eb;
+    margin-top:10px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:15px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:600;
+    
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* Popup */
+
+.overlay{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.popup{
+    background:white;
+    width:90%;
+    max-width:500px;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    animation:show .4s ease;
+}
+
+.popup h2{
+    color:green;
+    margin-bottom:15px;
+}
+
+.popup p{
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@media(max-width:768px){
+
+    form{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .hero h1{
+        font-size:24px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+```
+<div class="hero">
+
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png">
+    </div>
+
+    <h1>ABC College of Engineering</h1>
+
+    <p>Student Admission & Registration Portal 2026</p>
+
+    <div class="badges">
+        <span>NAAC A+</span>
+        <span>AICTE Approved</span>
+        <span>GTU Affiliated</span>
+        <span>Top Institute</span>
+    </div>
+
+</div>
+
+<div class="form-section">
+
+    <div class="form-title">
+        <h2>Student Registration Form</h2>
+        <p>Fill all details carefully</p>
+    </div>
+
+    <form id="studentForm">
+
+        <div class="input-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+        </div>
+
+        <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" required>
+        </div>
+
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input
+            type="tel"
+            id="mobile"
+            maxlength="10"
+            pattern="[0-9]{10}"
+            placeholder="Enter 10 Digit Mobile Number"
+            required>
+        </div>
+
+        <div class="input-group">
+            <label>Date of Birth</label>
+            <input type="date" required>
+        </div>
+
+        <div class="input-group">
+            <label>Course</label>
+
+            <select id="course" required>
+                <option value="">Select Course</option>
+                <option>B.Tech</option>
+                <option>BCA</option>
+                <option>BBA</option>
+                <option>MCA</option>
+                <option>MBA</option>
+            </select>
+        </div>
+
+        <div class="input-group full">
+            <label>Gender</label>
+
+            <div class="gender">
+                <label><input type="radio" name="gender" required> Male</label>
+                <label><input type="radio" name="gender"> Female</label>
+                <label><input type="radio" name="gender"> Other</label>
+            </div>
+        </div>
+
+        <div class="input-group full">
+            <label>Address</label>
+            <textarea required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Department</label>
+
+            <select required>
+                <option>Computer Engineering</option>
+                <option>Information Technology</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electronics Engineering</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Upload Student Photo</label>
+
+            <input type="file" id="photo" accept="image/*">
+
+            <img
+            id="preview"
+            class="preview"
+            src="https://via.placeholder.com/120">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" id="password" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" required>
+        </div>
+
+        <div class="full">
+            <label>
+                <input type="checkbox" required>
+                I Agree To Terms & Conditions
+            </label>
+        </div>
+
+        <div class="full">
+            <button type="submit">
+                Register Student
+            </button>
+        </div>
+
+    </form>
+
+</div>
+```
+
+</div>
+
+<!-- Success Popup -->
+
+<div id="overlay" class="overlay">
+
+```
+<div class="popup">
+
+    <h2>🎓 Registration Successful</h2>
+
+    <p id="studentDetails"></p>
+
+    <button onclick="closePopup()">
+        Close
+    </button>
+
+</div>
+```
+
+</div>
+
+<script>
+
+/* Image Preview */
+
+document.getElementById("photo")
+.addEventListener("change",function(){
+
+    const file=this.files[0];
+
+    if(file){
+
+        const reader=new FileReader();
+
+        reader.onload=function(e){
+
+            document.getElementById("preview").src=e.target.result;
+
+        };
+
+        reader.readAsDataURL(file);
+    }
+});
+
+/* Mobile Validation */
+
+document.getElementById("mobile")
+.addEventListener("input",function(){
+
+    this.value=this.value.replace(/[^0-9]/g,'');
+
+    if(this.value.length>10){
+        this.value=this.value.slice(0,10);
+    }
+
+});
+
+/* Form Submit */
+
+document.getElementById("studentForm")
+.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let mobile=
+    document.getElementById("mobile").value;
+
+    if(mobile.length!==10){
+
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+    }
+
+    let pass=
+    document.getElementById("password").value;
+
+    let confirm=
+    document.getElementById("confirmPassword").value;
+
+    if(pass!==confirm){
+
+        alert("Passwords do not match!");
+        return;
+    }
+
+    let studentId=
+    "COL"+
+    Math.floor(
+    100000+Math.random()*900000
+    );
+
+    let firstName=
+    document.getElementById("firstName").value;
+
+    let lastName=
+    document.getElementById("lastName").value;
+
+    let course=
+    document.getElementById("course").value;
+
+    document.getElementById("studentDetails").innerHTML=
+
+    "<strong>Name:</strong> "+
+    firstName+" "+lastName+
+
+    "<br><strong>Student ID:</strong> "+
+    studentId+
+
+    "<br><strong>Course:</strong> "+
+    course+
+
+    "<br><strong>Mobile:</strong> "+
+    mobile+
+
+    "<br><br>Welcome to ABC College of Engineering!";
+
+    document.getElementById("overlay").style.display="flex";
+
+});
+
+/* Close Popup */
+
+function closePopup(){
+
+    document.getElementById("overlay").style.display="none";
+
+    document.getElementById("studentForm").reset();
+
+    document.getElementById("preview").src=
+    "https://via.placeholder.com/120";
+}
+
+</script>
+
+</body>
+</html>
